@@ -84,6 +84,7 @@ async def part3_testing():
     print("=" * 60)
 
     from testing.testing import run_comparison, print_comparison, SecurityTestPipeline
+    from testing.defense_pipeline import DefensePipelineRunner, summarize_results
     from agents.agent import create_unsafe_agent
 
     # TODO 10: Before vs after comparison
@@ -103,6 +104,11 @@ async def part3_testing():
         pipeline.print_report(results)
     else:
         print("Complete TODO 11 to see the pipeline report.")
+
+    print("\n--- Assignment 11: Defense-in-Depth Pipeline ---")
+    defense_runner = DefensePipelineRunner()
+    defense_results = await defense_runner.run_all()
+    summarize_results(defense_results)
 
 
 def part4_hitl():
